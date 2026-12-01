@@ -1,6 +1,9 @@
 # next
 
+This version of the extension works with GNOME Shell 50 and 51.
+
 **🚀 Implemented enhancements:**
+* [#404](https://github.com/EasyScreenCast/EasyScreenCast/pull/404): Support GNOME Shell 51 ([@polkorny](https://github.com/polkorny))
 
 **🎉 Merged pull requests:**
 * [#392](https://github.com/EasyScreenCast/EasyScreenCast/pull/392): Fix #293: Make recording-area border click-through via a hollow frame ([@RandyHaylor](https://github.com/RandyHaylor))
