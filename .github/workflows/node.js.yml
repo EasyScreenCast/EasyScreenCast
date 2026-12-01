@@ -37,13 +37,24 @@ jobs:
         python-version: '3.12'
         enable-cache: true
 
+    # Shexli lives at https://gitlab.gnome.org/Infrastructure/extensions-web/-/tree/master/shexli
+    # Mirrored at GitHub: https://github.com/GNOME/extensions-web/tree/master/shexli
+    # Not using the pypi package from https://pypi.org/project/shexli/ as this might be outdated.
+    - name: Fetch latest shexli code
+      uses: actions/checkout@v6
+      with:
+        repository: GNOME/extensions-web
+        ref: master
+        path: extensions-web
+        sparse-checkout: shexli
+
     # EGO's review linter, fed the zip above: a bare checkout trips EGO-P-005/006
-    # on files that never ship (COPYING, package-lock.json, Makefile). Advisory:
-    # continue-on-error, so it reports without blocking. tree-sitter >= 0.26
-    # segfaults this shexli on our files - bump the two together.
+    # on files that never ship (COPYING, package-lock.json, Makefile).
+    #
+    # Advisory only: continue-on-error, so it reports without blocking.
     - name: shexli
       continue-on-error: true
-      run: uvx --with 'tree-sitter<0.26' shexli --format text EasyScreenCast_*.zip
+      run: uvx --from extensions-web/shexli shexli --format text EasyScreenCast_*.zip
 
     - uses: actions/upload-artifact@v7
       with:
