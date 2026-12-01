@@ -12,6 +12,7 @@
 * [#293](https://github.com/EasyScreenCast/EasyScreenCast/issues/293): Cursor does not work when showing recording area ([@antonio24073](https://github.com/antonio24073))
 
 **📦 Dependency updates:**
+* [#406](https://github.com/EasyScreenCast/EasyScreenCast/pull/406): Bump checkout, setup-node, upload-artifact ([@adangel](https://github.com/adangel))
 
 **Full Changelog**: <https://github.com/EasyScreenCast/EasyScreenCast/compare/1.13.2...HEAD>
 
