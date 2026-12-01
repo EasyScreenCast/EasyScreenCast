@@ -54,7 +54,35 @@ jobs:
     # Advisory only: continue-on-error, so it reports without blocking.
     - name: shexli
       continue-on-error: true
-      run: uvx --from extensions-web/shexli shexli --format text EasyScreenCast_*.zip
+      run: |
+        status=0
+        uvx --from extensions-web/shexli shexli --format json EasyScreenCast_*.zip > shexli.json || status=$?
+
+        jq -r '
+          def cell:
+            tostring
+            | @html
+            | split("\\") | join("\\\\")
+            | split("|") | join("\\|")
+            | gsub("[\r\n]+"; " ");
+
+          "### shexli",
+          "",
+          "Status: \(.summary.status | cell) · Findings: \(.summary.finding_count)",
+          "",
+          "| Rule | Severity | Title | Message | Locations |",
+          "| --- | --- | --- | --- | --- |",
+          (.findings[] |
+            "| \(.rule_id | cell) | \(.severity | cell) | \(.title | cell) | \(.message | cell) | \(
+              [.evidence[]? |
+                (.path // "unknown") +
+                (if .line != null then ":" + (.line | tostring) else "" end)
+              ] | join(", ") | cell
+            ) |"
+          )
+        ' shexli.json >> "$GITHUB_STEP_SUMMARY"
+
+        exit "$status"
 
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
