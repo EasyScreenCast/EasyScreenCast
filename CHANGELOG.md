@@ -1,3 +1,15 @@
+# next
+
+**🚀 Implemented enhancements:**
+
+**🎉 Merged pull requests:**
+
+**🐛 Fixed bugs:**
+
+**📦 Dependency updates:**
+
+**Full Changelog**: <https://github.com/EasyScreenCast/EasyScreenCast/compare/1.14.0...HEAD>
+
 # 1.14.0 (59) (2026-12-01)
 
 This version of the extension works with GNOME Shell 50 and 51.
