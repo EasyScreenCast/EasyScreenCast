@@ -20,6 +20,7 @@ This version of the extension works with GNOME Shell 50 and 51.
 **📦 Dependency updates:**
 * [#406](https://github.com/EasyScreenCast/EasyScreenCast/pull/406): Bump checkout, setup-node, upload-artifact ([@adangel](https://github.com/adangel))
 * [#407](https://github.com/EasyScreenCast/EasyScreenCast/pull/407): Add dependabot configuration ([@adangel](https://github.com/adangel))
+* [#409](https://github.com/EasyScreenCast/EasyScreenCast/pull/409): Bump prettier from 3.2.5 to 3.10.1
 
 **Full Changelog**: <https://github.com/EasyScreenCast/EasyScreenCast/compare/1.13.2...HEAD>
 
