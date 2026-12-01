@@ -12,11 +12,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
     - name: Use Node.js 24
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         node-version: 24
         cache: 'npm'
@@ -27,8 +27,64 @@ jobs:
 
     - run: npm ci
     - run: npm run lint
-    - run: make zip-file
-    - uses: actions/upload-artifact@v7
+
+    - name: Build the extension zip
+      run: make zip-file
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        python-version: '3.12'
+        enable-cache: true
+
+    # Shexli lives at https://gitlab.gnome.org/Infrastructure/extensions-web/-/tree/master/shexli
+    # Mirrored at GitHub: https://github.com/GNOME/extensions-web/tree/master/shexli
+    # Not using the pypi package from https://pypi.org/project/shexli/ as this might be outdated.
+    - name: Fetch latest shexli code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: GNOME/extensions-web
+        ref: master
+        path: extensions-web
+        sparse-checkout: shexli
+
+    # EGO's review linter, fed the zip above: a bare checkout trips EGO-P-005/006
+    # on files that never ship (COPYING, package-lock.json, Makefile).
+    #
+    # Advisory only: continue-on-error, so it reports without blocking.
+    - name: shexli
+      continue-on-error: true
+      run: |
+        status=0
+        uvx --from extensions-web/shexli shexli --format json EasyScreenCast_*.zip > shexli.json || status=$?
+
+        jq -r '
+          def cell:
+            tostring
+            | @html
+            | split("\\") | join("\\\\")
+            | split("|") | join("\\|")
+            | gsub("[\r\n]+"; " ");
+
+          "### shexli",
+          "",
+          "Status: \(.summary.status | cell) · Findings: \(.summary.finding_count)",
+          "",
+          "| Rule | Severity | Title | Message | Locations |",
+          "| --- | --- | --- | --- | --- |",
+          (.findings[] |
+            "| \(.rule_id | cell) | \(.severity | cell) | \(.title | cell) | \(.message | cell) | \(
+              [.evidence[]? |
+                (.path // "unknown") +
+                (if .line != null then ":" + (.line | tostring) else "" end)
+              ] | join(", ") | cell
+            ) |"
+          )
+        ' shexli.json >> "$GITHUB_STEP_SUMMARY"
+
+        exit "$status"
+
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: EasyScreenCast
         path: EasyScreenCast_*.zip
