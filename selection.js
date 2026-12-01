@@ -524,6 +524,8 @@ const AreaRecording = GObject.registerClass({
     /**
      * Removes the edge strips from the uiGroup and disconnects the overview
      * signal handlers this area recording is listening to.
+     * Prevents stuck red-border artifacts when a
+     * recording ends abnormally or the extension is disabled mid-recording.
      *
      * Safe to call more than once: only the first call does the teardown.
      */
@@ -543,12 +545,14 @@ const AreaRecording = GObject.registerClass({
             this._overviewHiddenId = null;
         }
 
-        this._edges.forEach(edge => {
-            // the overview handlers may have detached the strip already
-            if (edge.get_parent())
-                Main.uiGroup.remove_child(edge);
-            edge.destroy();
-        });
+        if (this._edges) {
+            this._edges.forEach(edge => {
+                // the overview handlers may have detached the strip already
+                if (edge.get_parent())
+                    Main.uiGroup.remove_child(edge);
+                edge.destroy();
+            });
+        }
         this._edges = null;
         this._visible = false;
     }
@@ -590,38 +594,6 @@ const AreaRecording = GObject.registerClass({
 
         right.set_position(x + w - t, y);
         right.set_size(t, h);
-    }
-
-    /**
-     * Fully removes the recording-area frame and releases its resources:
-     * disconnects the overview signal handlers and removes + destroys every
-     * edge actor. Idempotent and fail-safe (safe to call repeatedly and whether
-     * or not the frame is shown). Prevents stuck red-border artifacts when a
-     * recording ends abnormally or the extension is disabled mid-recording.
-     */
-    destroy() {
-        Lib.TalkativeLog('-£-destroy area recording');
-
-        this._visible = false;
-
-        if (this._overviewShowingId) {
-            Main.overview.disconnect(this._overviewShowingId);
-            this._overviewShowingId = null;
-        }
-        if (this._overviewHiddenId) {
-            Main.overview.disconnect(this._overviewHiddenId);
-            this._overviewHiddenId = null;
-        }
-
-        if (this._edges) {
-            this._edges.forEach(edge => {
-                if (edge.get_parent() !== null)
-                    Main.uiGroup.remove_child(edge);
-
-                edge.destroy();
-            });
-            this._edges = [];
-        }
     }
 
     /**
