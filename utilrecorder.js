@@ -75,6 +75,9 @@ export const CaptureVideo = GObject.registerClass({
      */
     clearAreaRecording() {
         if (this.AreaSelected !== null) {
+            if (this.AreaSelected.isVisible())
+                this.AreaSelected.clearArea();
+
             this.AreaSelected.destroy();
             this.AreaSelected = null;
         }
