@@ -13,6 +13,7 @@
 
 **📦 Dependency updates:**
 * [#406](https://github.com/EasyScreenCast/EasyScreenCast/pull/406): Bump checkout, setup-node, upload-artifact ([@adangel](https://github.com/adangel))
+* [#407](https://github.com/EasyScreenCast/EasyScreenCast/pull/407): Add dependabot configuration ([@adangel](https://github.com/adangel))
 
 **Full Changelog**: <https://github.com/EasyScreenCast/EasyScreenCast/compare/1.13.2...HEAD>
 
