@@ -622,6 +622,12 @@ const EasyScreenCastIndicator = GObject.registerClass({
         this._selection?.destroy();
         this._selection = null;
 
+        // Fail-safe: tear down any recording-area frame so disabling the
+        // extension (or GNOME Shell unloading it) can never leave stuck red
+        // border artifacts on screen.
+        if (this.recorder)
+            this.recorder.clearAreaRecording();
+
         // remove indicator
         this.remove_child(this.indicatorBox);
     }
