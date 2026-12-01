@@ -6,6 +6,7 @@
 * [#392](https://github.com/EasyScreenCast/EasyScreenCast/pull/392): Fix #293: Make recording-area border click-through via a hollow frame ([@RandyHaylor](https://github.com/RandyHaylor))
 * [#393](https://github.com/EasyScreenCast/EasyScreenCast/pull/393): Bump gh-actions and node ([@adangel](https://github.com/adangel))
 * [#403](https://github.com/EasyScreenCast/EasyScreenCast/pull/403): Add shexli for linting in CI ([@meghprkh](https://github.com/meghprkh))
+* [#411](https://github.com/EasyScreenCast/EasyScreenCast/pull/411): Stop exporting the selection classes ([@meghprkh](https://github.com/meghprkh))
 * [#412](https://github.com/EasyScreenCast/EasyScreenCast/pull/412): Add shexli findings to job summary ([@adangel](https://github.com/adangel))
 
 **🐛 Fixed bugs:**
