@@ -43,7 +43,6 @@ class Capture extends Signals.EventEmitter {
         super();
         Lib.TalkativeLog('-£-capture selection init');
 
-        this._destroyed = false;
         this._mouseDown = false;
 
         this.monitor = Main.layoutManager.focusMonitor;
@@ -121,9 +120,6 @@ class Capture extends Signals.EventEmitter {
      * @param {boolean} showResolution whether to display the size of the selected area
      */
     drawSelection({x, y, w, h}, showResolution) {
-        if (this._destroyed)
-            return;
-
         this._areaSelection.set_position(x, y);
         this._areaSelection.set_size(w, h);
 
@@ -157,14 +153,8 @@ class Capture extends Signals.EventEmitter {
     /**
      * Removes the actors and the modal grab created by this capture, and
      * disconnects the signal handlers it is emitting to.
-     *
-     * Safe to call more than once: only the first call does the teardown.
      */
     destroy() {
-        if (this._destroyed)
-            return;
-
-        this._destroyed = true;
         Lib.TalkativeLog('-£-capture selection destroy');
 
         if (this._signalCapturedEvent) {
@@ -219,7 +209,6 @@ class SelectionBase extends Signals.EventEmitter {
         super();
         Lib.TalkativeLog(`-£-${kind} selection init`);
 
-        this._destroyed = false;
         this._kind = kind;
         this._capture = new Capture();
         this._signalCaptureEvent = this._capture.connect(
@@ -236,14 +225,8 @@ class SelectionBase extends Signals.EventEmitter {
      * Tears down the selection: disconnects the capture signals, destroys the
      * capture (highlight rectangle, modal grab), removes the alert shown to the
      * user and releases the fields owned by the subclass.
-     *
-     * Safe to call more than once: only the first call does the teardown.
      */
     destroy() {
-        if (this._destroyed)
-            return;
-
-        this._destroyed = true;
         Lib.TalkativeLog(`-£-${this._kind} selection destroy`);
 
         // disconnect before destroying the capture, so that its 'stop' emission
@@ -303,9 +286,6 @@ class SelectionArea extends SelectionBase {
      * @private
      */
     _onEvent(capture, event) {
-        if (this._destroyed)
-            return;
-
         let type = event.type();
         let [x, y] = global.get_pointer();
 
@@ -355,9 +335,6 @@ class SelectionWindow extends SelectionBase {
      * @private
      */
     _onEvent(capture, event) {
-        if (this._destroyed)
-            return;
-
         let type = event.type();
         let [x, y] = global.get_pointer();
 
@@ -442,9 +419,6 @@ class SelectionDesktop extends SelectionBase {
      * @private
      */
     _onEvent(capture, event) {
-        if (this._destroyed)
-            return;
-
         let type = event.type();
 
         if (type === Clutter.EventType.BUTTON_PRESS) {
@@ -475,7 +449,6 @@ const AreaRecording = GObject.registerClass({
         super();
         Lib.TalkativeLog('-£-area recording init');
 
-        this._destroyed = false;
         // The recording-area indicator is drawn as a hollow frame made of four
         // thin edge strips (top/bottom/left/right) rather than a single widget
         // covering the whole recorded rectangle. A single widget would swallow
@@ -526,14 +499,8 @@ const AreaRecording = GObject.registerClass({
      * signal handlers this area recording is listening to.
      * Prevents stuck red-border artifacts when a
      * recording ends abnormally or the extension is disabled mid-recording.
-     *
-     * Safe to call more than once: only the first call does the teardown.
      */
     destroy() {
-        if (this._destroyed)
-            return;
-
-        this._destroyed = true;
         Lib.TalkativeLog('-£-area recording destroy');
 
         if (this._overviewShowingId) {
@@ -564,9 +531,6 @@ const AreaRecording = GObject.registerClass({
      * @param {number} h height
      */
     drawArea(x, y, w, h) {
-        if (this._destroyed)
-            return;
-
         Lib.TalkativeLog('-£-draw area recording');
 
         this._visible = true;
@@ -601,9 +565,6 @@ const AreaRecording = GObject.registerClass({
      * actually removed, not just hidden offscreen.
      */
     clearArea() {
-        if (this._destroyed)
-            return;
-
         Lib.TalkativeLog('-£-hide area recording');
 
         this.destroy();
@@ -613,9 +574,6 @@ const AreaRecording = GObject.registerClass({
      * @returns {boolean}
      */
     isVisible() {
-        if (this._destroyed)
-            return false;
-
         return this._visible;
     }
 
