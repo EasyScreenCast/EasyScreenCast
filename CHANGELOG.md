@@ -3,6 +3,7 @@
 **🚀 Implemented enhancements:**
 
 **🎉 Merged pull requests:**
+* [#413](https://github.com/EasyScreenCast/EasyScreenCast/pull/413): Remove _destroyed flag from Capture and Selection classes ([@adangel](https://github.com/adangel))
 
 **🐛 Fixed bugs:**
 
