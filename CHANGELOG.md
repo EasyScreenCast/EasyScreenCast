@@ -1,4 +1,20 @@
+# next
+
+This version of the extension works with GNOME Shell 50 and 51.
+
+**🚀 Implemented enhancements:**
+
+**🎉 Merged pull requests:**
+
+**🐛 Fixed bugs:**
+
+**📦 Dependency updates:**
+
+**Full Changelog**: <https://github.com/EasyScreenCast/EasyScreenCast/compare/1.14.1...HEAD>
+
 # 1.14.1 (60) (2026-12-02)
+
+This version of the extension works with GNOME Shell 50 and 51.
 
 **🎉 Merged pull requests:**
 * [#413](https://github.com/EasyScreenCast/EasyScreenCast/pull/413): Remove _destroyed flag from Capture and Selection classes ([@adangel](https://github.com/adangel))
