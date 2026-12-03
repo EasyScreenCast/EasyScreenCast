@@ -5,6 +5,7 @@ This version of the extension works with GNOME Shell 50 and 51.
 **🚀 Implemented enhancements:**
 
 **🎉 Merged pull requests:**
+* [#416](https://github.com/EasyScreenCast/EasyScreenCast/pull/416): Update issue templates
 
 **🐛 Fixed bugs:**
 
