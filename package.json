@@ -3,6 +3,7 @@
   "version": "1.14.2-snapshot",
   "description": "EasyScreenCast simplifies the use of the video recording function integrated in gnome shell, allows quickly to change the various settings of the desktop recording. Copyright (C) 2013-16 Borsato Ivano. - [Web Page](http://iacopodeenosee.wordpress.com/) - [GNOME Shell Extensions Page](https://extensions.gnome.org/extension/690/easyscreencast/) - [Video](https://youtu.be/81E9AruraKU)",
   "main": "extension.js",
+  "type": "module",
   "scripts": {
     "lint": "eslint ."
   },
@@ -17,8 +18,11 @@
   },
   "homepage": "https://github.com/EasyScreenCast/EasyScreenCast#readme",
   "devDependencies": {
-    "eslint": "^8.57.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-jsdoc": "^65.6.0",
+    "eslint-config-gnome": "git+https://gitlab.gnome.org/World/javascript/eslint-config-gnome.git#c479d059e8d9ea99c3b53c2ea43abf7fdb05eb51",
+    "eslint-formatter-junit": "^9.0.1",
+    "@eslint/config-helpers": "^0.2.2",
     "prettier": "^3.10.1"
   }
 }
